@@ -1,0 +1,28 @@
+# Settings for the gpu daemon. Everything here is optional; these are the defaults plus this machine's model servers.
+
+port = 47700
+vram_gb = 0                 # card memory in GB; 0 = read it from Windows
+reserve_vram_gb = 2.0       # card memory never handed out (desktop cosmic-comp + headroom)
+reserve_ram_gb = 5.5        # system memory never handed out (prevents kernel/zram allocation starvation)
+compute_slots = 1           # how many heavy jobs may use the card at once
+heavy_above_gb = 4.0        # a job that needs this much card memory or more counts as heavy
+max_bypass_min = 10         # a job that has waited this long is no longer overtaken by later ones
+alone_grace_s = 60          # with nothing else in the queue, a job that still doesn't fit starts anyway after this long
+silent_s = 90               # a client that sends nothing for this long is treated as dead
+
+# Model servers: long-lived programs that hold memory for other jobs. `port` is how the daemon finds the process to measure.
+# `unload_url` is called (POST) when a waiting job needs card memory and nobody is leasing the server.
+# `elastic = true`: the server fills whatever card memory is free, so its jobs take a turn on the card (heavy) and only need
+# `min_vram_gb` free to start, counting what the server already holds.
+[service.comfyui]
+port = 8188
+elastic = true
+min_vram_gb = 10
+unload_url = "http://127.0.0.1:8188/free"
+unload_body = '{"unload_models": true, "free_memory": true}'
+
+[service.judge]
+port = 8091
+
+[service.writer]
+port = 8092

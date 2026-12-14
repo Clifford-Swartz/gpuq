@@ -1,0 +1,15 @@
+[project]
+name = "gpuq"
+version = "0.1.0"
+description = "One-machine orchestrator for the graphics card and memory"
+requires-python = ">=3.9"
+
+[project.scripts]
+gpu = "gpu:main"
+
+[tool.setuptools]
+py-modules = ["gpu"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
